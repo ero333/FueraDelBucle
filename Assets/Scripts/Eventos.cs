@@ -161,14 +161,17 @@ public class Eventos : MonoBehaviour
         return Mathf.RoundToInt(Time.timeSinceLevelLoad);
     }
 
+    public const float AnchoColumna = 5f;
+    public const float AltoFila = 3f;
+
     public static int ColumnaDeMuerte(float x)
     {
-        return Mathf.Clamp(Mathf.RoundToInt(x / 30f), 0, 30);
+        return Mathf.Clamp(Mathf.FloorToInt(x / AnchoColumna), -60, 80);
     }
 
     public static int FilaDeMuerte(float y)
     {
-        return Mathf.Clamp(Mathf.RoundToInt(y / 10f), 0, 10);
+        return Mathf.Clamp(Mathf.FloorToInt(y / AltoFila), -20, 20);
     }
 
     #endregion
