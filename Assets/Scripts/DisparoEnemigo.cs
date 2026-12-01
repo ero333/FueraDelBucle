@@ -31,6 +31,13 @@ public class DisparoEnemigo : MonoBehaviour
     private bool estamuerto = false;
     private bool cayoAlVacio = false;
 
+    // Evita contabilizar dos veces al mismo Repeater.
+    private bool contadoParaLogro = false;
+
+    // Activar solamente en los Repeaters 1.0.
+    [Header("Logro Exterminador")]
+    [SerializeField] private bool cuentaParaLogro = true;
+
     private Rigidbody2D rb;
     private Collider2D col2D;
     private void Start()
@@ -97,6 +104,18 @@ public class DisparoEnemigo : MonoBehaviour
         PrenderAviso(tiempoDeDestello > 0f);
     }
 
+    private void ContarParaLogro()
+    {
+        if (contadoParaLogro)
+            return;
+
+        contadoParaLogro = true;
+
+        if (cuentaParaLogro)
+        {
+            RepeaterAchievementTracker.RegistrarMuerte();
+        }
+    }
     private void PrenderAviso(bool encendida)
     {
         if (luzAviso == null || luzAviso.luzRoja == null) return;
@@ -124,7 +143,12 @@ public class DisparoEnemigo : MonoBehaviour
     public void Muere()
     {
         if (estamuerto) return;
+
+        // Contabilizar para el logro.
+        ContarParaLogro();
+
         Eventos.ContarRepeaterPisado();
+
         StartCoroutine(DestruirEnemigo());
     }
 
@@ -135,6 +159,10 @@ public class DisparoEnemigo : MonoBehaviour
         if (cayoAlVacio || estamuerto) return;
 
         cayoAlVacio = true;
+
+        // También cuenta como eliminación para el logro.
+        ContarParaLogro();
+
         Eventos.ContarRepeaterEmpujado();
     }
 
