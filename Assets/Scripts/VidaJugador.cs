@@ -7,6 +7,16 @@ using UnityEngine.SceneManagement;
 public class VidaJugador : MonoBehaviour
 {
     public int cantidadDeVida = 3;
+    public int vidaMaxima = 3;
+
+    public void RecuperarVidaCompleta()
+    {
+        if (muerto) return;
+
+        cantidadDeVida = vidaMaxima;
+
+        Debug.Log("Glitch recuperó toda su vida.");
+    }
 
     [Header("Feedback de impacto")]
     public Color colorImpacto = Color.red;

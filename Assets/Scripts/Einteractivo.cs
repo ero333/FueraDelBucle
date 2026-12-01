@@ -3,15 +3,55 @@ using System.Collections;
 
 public class Einteractivo : MonoBehaviour
 {
+    [Header("Icono de interacción")]
     public GameObject objectToToggle;
 
-    private IEnumerator Start()
+    [Header("Dialogo de Log")]
+    public GameObject dialogoLog;
+    public float duracionDialogo = 6f;
+
+    private bool jugadorCerca = false;
+    private Coroutine rutinaDialogo;
+    private VidaJugador vidaJugador;
+
+    private void Start()
     {
-        yield return null;
+        // Buscar automaticamente el dialogo
+        if (dialogoLog == null && transform.parent != null)
+        {
+            Transform encontrado = transform.parent.Find("Canvas/DialogoLog");
+
+            if (encontrado != null)
+                dialogoLog = encontrado.gameObject;
+        }
 
         if (objectToToggle != null)
-        {
             objectToToggle.SetActive(false);
+
+        if (dialogoLog != null)
+        {
+            dialogoLog.SetActive(false);
+        }
+        else
+        {
+            Debug.LogWarning("No se encontro DialogoLog en " + gameObject.name);
+        }
+    }
+
+    private void Update()
+    {
+        if (jugadorCerca && Input.GetKeyDown(KeyCode.E))
+        {
+            if (vidaJugador != null)
+                vidaJugador.RecuperarVidaCompleta();
+
+            if (dialogoLog == null)
+                return;
+
+            if (rutinaDialogo != null)
+                StopCoroutine(rutinaDialogo);
+
+            rutinaDialogo = StartCoroutine(MostrarDialogo());
         }
     }
 
@@ -19,10 +59,12 @@ public class Einteractivo : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
+            jugadorCerca = true;
+
+            vidaJugador = collision.GetComponent<VidaJugador>();
+
             if (objectToToggle != null)
-            {
                 objectToToggle.SetActive(true);
-            }
         }
     }
 
@@ -30,10 +72,21 @@ public class Einteractivo : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
+            jugadorCerca = false;
+            vidaJugador = null;
+
             if (objectToToggle != null)
-            {
                 objectToToggle.SetActive(false);
-            }
         }
+    }
+
+    private IEnumerator MostrarDialogo()
+    {
+        dialogoLog.SetActive(true);
+
+        yield return new WaitForSeconds(duracionDialogo);
+
+        dialogoLog.SetActive(false);
+        rutinaDialogo = null;
     }
 }
