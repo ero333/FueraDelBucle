@@ -14336,6 +14336,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6701512530027153170, guid: f1ad85c23354d3c4b9695f6634d1b289, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: b4fd7f953fed8a347ac980480c7ae176, type: 3}
     - target: {fileID: 7333431441982538911, guid: f1ad85c23354d3c4b9695f6634d1b289, type: 3}
       propertyPath: m_Name
       value: Log_Plataform

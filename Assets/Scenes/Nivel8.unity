@@ -2954,6 +2954,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8328818411988947215, guid: f5e611886a0e4e746aa17979cf5b020c, type: 3}
+      propertyPath: recuperarVida
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9164688719977788918, guid: f5e611886a0e4e746aa17979cf5b020c, type: 3}
+      propertyPath: recuperarVida
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10908,6 +10916,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VidaJugador
   cantidadDeVida: 3
+  vidaMaxima: 3
   colorImpacto: {r: 1, g: 0, b: 0, a: 1}
   duracionImpacto: 0.4
   opacidadImpactoPhase: 0.5
@@ -14480,6 +14489,7 @@ MonoBehaviour:
   dispararSiempre: 0
   audioSource: {fileID: 0}
   muerte: {fileID: 8300000, guid: 4901543bde7ae6942827bf7717309db9, type: 3}
+  cuentaParaLogro: 1
 --- !u!212 &1854322989
 SpriteRenderer:
   serializedVersion: 2
@@ -16061,6 +16071,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5897673075876688291, guid: f5e611886a0e4e746aa17979cf5b020c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8328818411988947215, guid: f5e611886a0e4e746aa17979cf5b020c, type: 3}
+      propertyPath: recuperarVida
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9164688719977788918, guid: f5e611886a0e4e746aa17979cf5b020c, type: 3}
+      propertyPath: recuperarVida
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

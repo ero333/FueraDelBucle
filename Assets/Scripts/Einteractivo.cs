@@ -9,6 +9,8 @@ public class Einteractivo : MonoBehaviour
     [Header("Dialogo de Log")]
     public GameObject dialogoLog;
     public float duracionDialogo = 6f;
+    [Header("ControlOpciones de interacción")]
+    public bool recuperarVida = true;
 
     private bool jugadorCerca = false;
     private Coroutine rutinaDialogo;
@@ -42,7 +44,7 @@ public class Einteractivo : MonoBehaviour
     {
         if (jugadorCerca && Input.GetKeyDown(KeyCode.E))
         {
-            if (vidaJugador != null)
+            if (recuperarVida && vidaJugador != null)
                 vidaJugador.RecuperarVidaCompleta();
 
             if (dialogoLog == null)

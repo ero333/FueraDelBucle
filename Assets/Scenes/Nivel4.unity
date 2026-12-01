@@ -3242,6 +3242,7 @@ MonoBehaviour:
   objectToToggle: {fileID: 0}
   dialogoLog: {fileID: 0}
   duracionDialogo: 6
+  recuperarVida: 0
 --- !u!61 &196258217
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5491,6 +5492,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8328818411988947215, guid: f5e611886a0e4e746aa17979cf5b020c, type: 3}
+      propertyPath: recuperarVida
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9164688719977788918, guid: f5e611886a0e4e746aa17979cf5b020c, type: 3}
+      propertyPath: recuperarVida
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6592,6 +6601,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5897673075876688291, guid: f5e611886a0e4e746aa17979cf5b020c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8328818411988947215, guid: f5e611886a0e4e746aa17979cf5b020c, type: 3}
+      propertyPath: recuperarVida
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9164688719977788918, guid: f5e611886a0e4e746aa17979cf5b020c, type: 3}
+      propertyPath: recuperarVida
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -8800,6 +8817,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6701512530027153170, guid: f1ad85c23354d3c4b9695f6634d1b289, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: d03e022f8b4503b4dbc8ec80cd0c8641, type: 3}
     - target: {fileID: 7333431441982538911, guid: f1ad85c23354d3c4b9695f6634d1b289, type: 3}
       propertyPath: m_Name
       value: Log_Plataform
@@ -16614,6 +16635,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5897673075876688291, guid: f5e611886a0e4e746aa17979cf5b020c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8328818411988947215, guid: f5e611886a0e4e746aa17979cf5b020c, type: 3}
+      propertyPath: recuperarVida
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9164688719977788918, guid: f5e611886a0e4e746aa17979cf5b020c, type: 3}
+      propertyPath: recuperarVida
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
