@@ -123,6 +123,7 @@ public class VidaJugador : MonoBehaviour
     // tienen un sonido en bucle y tienen que callarse.
     public static event System.Action JugadorMurio;
 
+
     public void Morir(string quienMeMato)
     {
         if (muerto) return;
@@ -130,8 +131,17 @@ public class VidaJugador : MonoBehaviour
         cantidadDeVida = 0;
         muerto = true;
 
-        // Evento "GameOver" de la hoja de diseno: se manda al morir con coordenadas X e Y.
-        Eventos.LogGameOver(Eventos.NivelActual(), transform.position.x, transform.position.y, quienMeMato);
+        // REINICIAR EL CONTADOR DE REPEATERS AL MORIR.
+        RepeaterAchievementTracker.ReiniciarProgreso();
+
+        // Evento "GameOver" de la hoja de diseño.
+        Eventos.LogGameOver(
+            Eventos.NivelActual(),
+            transform.position.x,
+            transform.position.y,
+            quienMeMato
+        );
+
         Debug.Log($"Jugador eliminado por: {quienMeMato}");
 
         System.Action aviso = JugadorMurio;
@@ -144,7 +154,10 @@ public class VidaJugador : MonoBehaviour
         if (sonidoMuerte != null)
         {
             if (audioSource != null)
-                audioSource.PlayOneShot(sonidoMuerte, Volumen.DeEfecto(volumenMuerte));
+                audioSource.PlayOneShot(
+                    sonidoMuerte,
+                    Volumen.DeEfecto(volumenMuerte)
+                );
             else
                 Volumen.SonarEfecto(sonidoMuerte, volumenMuerte);
         }
@@ -157,6 +170,7 @@ public class VidaJugador : MonoBehaviour
 
         StartCoroutine(ReiniciarJuego());
     }
+
 
     // Apaga de a poco la luz que revela al jugador en la oscuridad (en vez de
     // que quede prendida o se corte de golpe cuando cae/muere). No toca su

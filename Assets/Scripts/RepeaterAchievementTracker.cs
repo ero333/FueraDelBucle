@@ -1,21 +1,19 @@
 
-
 using UnityEngine;
 using System;
 
 public static class RepeaterAchievementTracker
 {
-    // Total de Repeaters eliminados en todos los niveles.
+    // Total de Repeaters eliminados.
     public static int RepeatersEliminados { get; private set; }
 
-    // Indica si el logro ya fue mostrado durante esta partida.
+    // Indica si el logro ya fue mostrado.
     public static bool LogroYaMostrado { get; private set; }
 
-    // Aviso para actualizar los sistemas que escuchan el contador.
+    // Evento para actualizar los sistemas que escuchan el contador.
     public static event Action OnContadorActualizado;
 
-    // Reiniciar al iniciar una nueva partida del juego.
-    // NO se reinicia al cambiar de escena.
+    // Reiniciar al iniciar una nueva sesión del juego.
     [RuntimeInitializeOnLoadMethod(
         RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ReiniciarContador()
@@ -23,6 +21,17 @@ public static class RepeaterAchievementTracker
         RepeatersEliminados = 0;
         LogroYaMostrado = false;
         OnContadorActualizado = null;
+    }
+
+    // Reiniciar el progreso de los Repeaters.
+    public static void ReiniciarProgreso()
+    {
+        RepeatersEliminados = 0;
+        LogroYaMostrado = false;
+
+        Debug.Log("PROGRESO DE REPEATERS REINICIADO: 0");
+
+        OnContadorActualizado?.Invoke();
     }
 
     // Registrar una eliminación.
@@ -38,7 +47,6 @@ public static class RepeaterAchievementTracker
     }
 
     // Comprobar si corresponde desbloquear el logro.
-    // Devuelve true solamente la primera vez.
     public static bool IntentarDesbloquearLogro(int totalRepeaters)
     {
         if (LogroYaMostrado)
@@ -57,5 +65,4 @@ public static class RepeaterAchievementTracker
         return true;
     }
 }
-
 
