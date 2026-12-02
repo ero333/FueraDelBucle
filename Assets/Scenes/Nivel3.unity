@@ -2286,7 +2286,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bb84581e4adc094794169d761bded7f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LogroTodosRepeaters
-  totalRepeaters: 1
+  totalRepeaters: 6
   logroUI: {fileID: 218342994}
   canvasGroup: {fileID: 1724734958}
   tiempoTotal: 5
@@ -9760,7 +9760,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2568062963278797494, guid: 423e2d7f20ed918409759e5bca5d9115, type: 3}
+  m_Sprite: {fileID: -5570062400193336699, guid: f3dad18c3d1ae354ca9387545857c2ca, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -9794,8 +9794,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 351}
-  m_SizeDelta: {x: 198.3, y: 100}
+  m_AnchoredPosition: {x: 0, y: 382.8}
+  m_SizeDelta: {x: 273.1, y: 100.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1733513288
 GameObject:

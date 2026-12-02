@@ -324,7 +324,7 @@ Transform:
   m_GameObject: {fileID: 20944878}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 174.42, y: 5.4, z: 0}
+  m_LocalPosition: {x: 194.6, y: 5.4, z: 0}
   m_LocalScale: {x: 2.6839, y: 2.743, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5172,7 +5172,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0.0000019073, y: 149}
-  m_SizeDelta: {x: 295, y: 120.6341}
+  m_SizeDelta: {x: 328.6, y: 120.6341}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &568464615
 GameObject:
@@ -7200,7 +7200,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2568062963278797494, guid: 423e2d7f20ed918409759e5bca5d9115, type: 3}
+  m_Sprite: {fileID: -8725604435223784904, guid: 86261eaf5433032418089f64276fd068, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -7234,8 +7234,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 351}
-  m_SizeDelta: {x: 198.3, y: 100}
+  m_AnchoredPosition: {x: 0, y: 399.4}
+  m_SizeDelta: {x: 239.7, y: 92.8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &804811354
 GameObject:
@@ -15741,7 +15741,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bb84581e4adc094794169d761bded7f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LogroTodosRepeaters
-  totalRepeaters: 1
+  totalRepeaters: 7
   logroUI: {fileID: 2030903459}
   canvasGroup: {fileID: 796480232}
   tiempoTotal: 5

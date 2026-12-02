@@ -16332,7 +16332,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1751401474
 RectTransform:
   m_ObjectHideFlags: 0
@@ -19033,7 +19033,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2568062963278797494, guid: 423e2d7f20ed918409759e5bca5d9115, type: 3}
+  m_Sprite: {fileID: -5644697361519530631, guid: 61b9eb09538434945b4e2bf57cb46989, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -19068,7 +19068,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 351}
-  m_SizeDelta: {x: 198.3, y: 100}
+  m_SizeDelta: {x: 271.2, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &2032268724 stripped
 Transform:
