@@ -1,35 +1,31 @@
-
 using UnityEngine;
 using System.Collections;
 
 public class LogroTodosRepeaters : MonoBehaviour
 {
-    [Header("Cantidad total de Repeaters 1.0")]
-
+    [Header("Cantidad total de Repeaters del nivel")]
     [SerializeField] private int totalRepeaters = 48;
 
     [Header("Interfaz del logro")]
-
     [SerializeField] private GameObject logroUI;
-
     [SerializeField] private CanvasGroup canvasGroup;
 
-    [Header("Animacion")]
-
+    [Header("Animación")]
     [SerializeField] private float tiempoTotal = 7f;
-
     [SerializeField] private float duracionFundido = 0.5f;
 
-    private bool logroActivado = false;
+    private bool logroActivado = false; 
+    private string nombreNivel;
 
     private void Awake()
     {
+        nombreNivel = gameObject.scene.name;
+
         if (canvasGroup == null && logroUI != null)
             canvasGroup = logroUI.GetComponent<CanvasGroup>();
 
         if (canvasGroup != null)
         {
-            // Ocultar visualmente sin desactivar el GameObject.
             canvasGroup.alpha = 0f;
             canvasGroup.interactable = false;
             canvasGroup.blocksRaycasts = false;
@@ -54,8 +50,6 @@ public class LogroTodosRepeaters : MonoBehaviour
 
     private void Start()
     {
-        // Comprobar si el jugador ya eliminó todos
-        // antes de llegar a esta escena.
         ComprobarLogro();
     }
 
@@ -65,19 +59,14 @@ public class LogroTodosRepeaters : MonoBehaviour
             return;
 
         if (logroUI == null || canvasGroup == null)
-        {
-            Debug.LogWarning(
-                "Falta asignar el PNG o Canvas Group del logro."
-            );
             return;
-        }
 
         if (RepeaterAchievementTracker.IntentarDesbloquearLogro(
-            totalRepeaters))
+            nombreNivel, totalRepeaters))
         {
             logroActivado = true;
 
-            Debug.Log("Activando interfaz del logro.");
+            Debug.Log("Logro individual activado en " + nombreNivel);
 
             StartCoroutine(MostrarLogro());
         }
@@ -88,44 +77,35 @@ public class LogroTodosRepeaters : MonoBehaviour
         canvasGroup.alpha = 0f;
 
         float fundido = Mathf.Max(0f, duracionFundido);
-
         fundido = Mathf.Min(fundido, tiempoTotal / 2f);
 
-        // FUNDIDO DE ENTRADA
         float tiempo = 0f;
 
+        // Fundido de entrada.
         while (tiempo < fundido)
         {
             tiempo += Time.unscaledDeltaTime;
-
-            canvasGroup.alpha =
-                Mathf.Clamp01(tiempo / fundido);
-
+            canvasGroup.alpha = Mathf.Clamp01(tiempo / fundido);
             yield return null;
         }
 
         canvasGroup.alpha = 1f;
 
-        // PERMANENCIA EN PANTALLA
+        // Tiempo visible.
         float tiempoVisible = tiempoTotal - (fundido * 2f);
 
         yield return new WaitForSecondsRealtime(tiempoVisible);
 
-        // FUNDIDO DE SALIDA
+        // Fundido de salida.
         tiempo = 0f;
 
         while (tiempo < fundido)
         {
             tiempo += Time.unscaledDeltaTime;
-
-            canvasGroup.alpha =
-                1f - Mathf.Clamp01(tiempo / fundido);
-
+            canvasGroup.alpha = 1f - Mathf.Clamp01(tiempo / fundido);
             yield return null;
         }
 
         canvasGroup.alpha = 0f;
-
-        Debug.Log("Animación del logro finalizada.");
     }
 }

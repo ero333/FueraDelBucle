@@ -1,66 +1,144 @@
-
 using UnityEngine;
 using System;
+using System.Collections.Generic;
 
 public static class RepeaterAchievementTracker
 {
-    // Total de Repeaters eliminados.
-    public static int RepeatersEliminados { get; private set; }
+    // Cantidad de Repeaters eliminados en cada nivel.
+    private static Dictionary<string, int> repeatersPorNivel =
+        new Dictionary<string, int>();
 
-    // Indica si el logro ya fue mostrado.
-    public static bool LogroYaMostrado { get; private set; }
+    // Logros individuales conseguidos durante la partida.
+    private static HashSet<string> logrosIndividuales =
+        new HashSet<string>();
 
-    // Evento para actualizar los sistemas que escuchan el contador.
+    // Indica si se consiguió el logro final.
+    public static bool LogroFinalMostrado { get; private set; }
+
+    // Evento para actualizar los sistemas que escuchan el progreso.
     public static event Action OnContadorActualizado;
 
-    // Reiniciar al iniciar una nueva sesión del juego.
+
+    // Se ejecuta al comenzar una nueva sesión del juego.
     [RuntimeInitializeOnLoadMethod(
         RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ReiniciarContador()
     {
-        RepeatersEliminados = 0;
-        LogroYaMostrado = false;
+        repeatersPorNivel.Clear();
+        logrosIndividuales.Clear();
+
+        LogroFinalMostrado = false;
+
         OnContadorActualizado = null;
     }
 
-    // Reiniciar el progreso de los Repeaters.
+
+    // Se llama cuando el jugador muere.
+    // IMPORTANTE: solamente reinicia los contadores.
+    // Los logros conseguidos NO se borran.
     public static void ReiniciarProgreso()
     {
-        RepeatersEliminados = 0;
-        LogroYaMostrado = false;
-
-        Debug.Log("PROGRESO DE REPEATERS REINICIADO: 0");
-
-        OnContadorActualizado?.Invoke();
-    }
-
-    // Registrar una eliminación.
-    public static void RegistrarMuerte()
-    {
-        RepeatersEliminados++;
+        repeatersPorNivel.Clear();
 
         Debug.Log(
-            "REPEATERS ELIMINADOS: " + RepeatersEliminados
+            "CONTADORES DE REPEATERS REINICIADOS. " +
+            "LOS LOGROS CONSEGUIDOS SE CONSERVAN."
         );
 
         OnContadorActualizado?.Invoke();
     }
 
-    // Comprobar si corresponde desbloquear el logro.
-    public static bool IntentarDesbloquearLogro(int totalRepeaters)
+
+    // Registrar la eliminación de un Repeater.
+    public static void RegistrarMuerte(string nombreNivel)
     {
-        if (LogroYaMostrado)
+        if (!repeatersPorNivel.ContainsKey(nombreNivel))
+            repeatersPorNivel[nombreNivel] = 0;
+
+        repeatersPorNivel[nombreNivel]++;
+
+        Debug.Log(
+            "REPEATERS ELIMINADOS EN " + nombreNivel +
+            ": " + repeatersPorNivel[nombreNivel]
+        );
+
+        OnContadorActualizado?.Invoke();
+    }
+
+
+    // Consultar cuántos Repeaters se eliminaron en un nivel.
+    public static int ObtenerEliminados(string nombreNivel)
+    {
+        if (repeatersPorNivel.TryGetValue(
+            nombreNivel, out int cantidad))
+        {
+            return cantidad;
+        }
+
+        return 0;
+    }
+
+
+    // Comprobar si se consiguió el logro individual de un nivel.
+    public static bool IntentarDesbloquearLogro(
+        string nombreNivel, int totalRepeaters)
+    {
+        if (logrosIndividuales.Contains(nombreNivel))
             return false;
 
         if (totalRepeaters <= 0)
             return false;
 
-        if (RepeatersEliminados < totalRepeaters)
+        if (ObtenerEliminados(nombreNivel) < totalRepeaters)
             return false;
 
-        LogroYaMostrado = true;
+        logrosIndividuales.Add(nombreNivel);
 
-        Debug.Log("¡LOGRO DESBLOQUEADO: EXTERMINADOR DE REPEATERS!");
+        Debug.Log(
+            "¡LOGRO INDIVIDUAL CONSEGUIDO EN " +
+            nombreNivel + "!"
+        );
+
+        return true;
+    }
+
+
+    // Consultar si el jugador ya consiguió el logro individual.
+    public static bool TieneLogroIndividual(string nombreNivel)
+    {
+        return logrosIndividuales.Contains(nombreNivel);
+    }
+
+
+    // Comprobar el logro final de los diez niveles.
+    public static bool IntentarDesbloquearLogroFinal(
+        string[] nombresNiveles,
+        int[] cantidadesRequeridas)
+    {
+        if (LogroFinalMostrado)
+            return false;
+
+        if (nombresNiveles == null ||
+            cantidadesRequeridas == null ||
+            nombresNiveles.Length != cantidadesRequeridas.Length)
+            return false;
+
+        for (int i = 0; i < nombresNiveles.Length; i++)
+        {
+            if (cantidadesRequeridas[i] <= 0)
+                return false;
+
+            // Comprobar que eliminó todos los Repeaters del nivel.
+            if (ObtenerEliminados(nombresNiveles[i]) <
+                cantidadesRequeridas[i])
+                return false;
+        }
+
+        LogroFinalMostrado = true;
+
+        Debug.Log(
+            "¡LOGRO FINAL CONSEGUIDO: EXTERMINADOR TOTAL!"
+        );
 
         return true;
     }

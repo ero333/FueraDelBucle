@@ -6052,7 +6052,7 @@ GameObject:
   - component: {fileID: 719829302}
   - component: {fileID: 719829306}
   m_Layer: 0
-  m_Name: LogroRepeaters
+  m_Name: LogroRepeaterFinal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6150,10 +6150,40 @@ MonoBehaviour:
   m_GameObject: {fileID: 719829301}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3bb84581e4adc094794169d761bded7f, type: 3}
+  m_Script: {fileID: 11500000, guid: e5011f332de4c8d488f5ece2c8163cb3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LogroTodosRepeaters
-  totalRepeaters: 3
+  m_EditorClassIdentifier: '::'
+  niveles:
+  - nombreEscena: Nivel1
+    totalRepeaters: 1
+    requiereLogroIndividual: 1
+  - nombreEscena: Nivel2
+    totalRepeaters: 5
+    requiereLogroIndividual: 1
+  - nombreEscena: Nivel3
+    totalRepeaters: 6
+    requiereLogroIndividual: 1
+  - nombreEscena: Nivel4
+    totalRepeaters: 7
+    requiereLogroIndividual: 1
+  - nombreEscena: Nivel5
+    totalRepeaters: 5
+    requiereLogroIndividual: 1
+  - nombreEscena: Nivel6
+    totalRepeaters: 4
+    requiereLogroIndividual: 1
+  - nombreEscena: Nivel7
+    totalRepeaters: 11
+    requiereLogroIndividual: 1
+  - nombreEscena: Nivel8
+    totalRepeaters: 2
+    requiereLogroIndividual: 1
+  - nombreEscena: Nivel9
+    totalRepeaters: 6
+    requiereLogroIndividual: 1
+  - nombreEscena: Nivel10
+    totalRepeaters: 3
+    requiereLogroIndividual: 0
   logroUI: {fileID: 719829301}
   canvasGroup: {fileID: 1086309769}
   tiempoTotal: 5
@@ -10294,7 +10324,7 @@ GameObject:
   - component: {fileID: 1086309767}
   - component: {fileID: 1086309769}
   m_Layer: 0
-  m_Name: LogroRepeater
+  m_Name: LogroRepeaterFinal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

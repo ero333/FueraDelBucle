@@ -113,7 +113,8 @@ public class DisparoEnemigo : MonoBehaviour
 
         if (cuentaParaLogro)
         {
-            RepeaterAchievementTracker.RegistrarMuerte();
+            RepeaterAchievementTracker.RegistrarMuerte(
+             gameObject.scene.name);
         }
     }
     private void PrenderAviso(bool encendida)
