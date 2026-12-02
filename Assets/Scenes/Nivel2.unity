@@ -1909,6 +1909,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VidaJugador
   cantidadDeVida: 3
+  vidaMaxima: 3
   colorImpacto: {r: 1, g: 0, b: 0, a: 1}
   duracionImpacto: 0.4
   opacidadImpactoPhase: 0.5
@@ -2820,7 +2821,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 4797582500592468858, guid: 40c3cbc54c4c3e84ba65560bef56f9e0, type: 3}
+  m_Sprite: {fileID: 4797582500592468858, guid: 17054df44db82d645a3c585b1a263b8e, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
