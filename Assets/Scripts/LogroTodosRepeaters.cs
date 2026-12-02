@@ -1,5 +1,4 @@
 
-
 using UnityEngine;
 using System.Collections;
 
@@ -25,15 +24,19 @@ public class LogroTodosRepeaters : MonoBehaviour
 
     private void Awake()
     {
-        if (logroUI != null)
+        if (canvasGroup == null && logroUI != null)
+            canvasGroup = logroUI.GetComponent<CanvasGroup>();
+
+        if (canvasGroup != null)
         {
-            if (canvasGroup == null)
-                canvasGroup = logroUI.GetComponent<CanvasGroup>();
-
-            logroUI.SetActive(false);
-
-            if (canvasGroup != null)
-                canvasGroup.alpha = 0f;
+            // Ocultar visualmente sin desactivar el GameObject.
+            canvasGroup.alpha = 0f;
+            canvasGroup.interactable = false;
+            canvasGroup.blocksRaycasts = false;
+        }
+        else
+        {
+            Debug.LogWarning("No se encontró el CanvasGroup del logro.");
         }
     }
 
@@ -69,11 +72,12 @@ public class LogroTodosRepeaters : MonoBehaviour
             return;
         }
 
-        // Intentar desbloquearlo solamente una vez.
         if (RepeaterAchievementTracker.IntentarDesbloquearLogro(
             totalRepeaters))
         {
             logroActivado = true;
+
+            Debug.Log("Activando interfaz del logro.");
 
             StartCoroutine(MostrarLogro());
         }
@@ -81,8 +85,6 @@ public class LogroTodosRepeaters : MonoBehaviour
 
     private IEnumerator MostrarLogro()
     {
-        logroUI.SetActive(true);
-
         canvasGroup.alpha = 0f;
 
         float fundido = Mathf.Max(0f, duracionFundido);
@@ -123,8 +125,6 @@ public class LogroTodosRepeaters : MonoBehaviour
         }
 
         canvasGroup.alpha = 0f;
-
-        logroUI.SetActive(false);
 
         Debug.Log("Animación del logro finalizada.");
     }
