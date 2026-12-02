@@ -8939,7 +8939,7 @@ Transform:
   m_GameObject: {fileID: 935378400}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -7.1, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17184,7 +17184,7 @@ Transform:
   m_GameObject: {fileID: 1661791157}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 180.03, y: -0.47, z: 30}
+  m_LocalPosition: {x: 172.93, y: -0.47, z: 30}
   m_LocalScale: {x: 3.94, y: 0.842131, z: 0.842131}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -17778,6 +17778,8 @@ MonoBehaviour:
     - {fileID: 124952610}
     - {fileID: 2056061737}
     - {fileID: 1596279617}
+  rompeLaMasCercana: 1
+  tagJugador: Player
   sonidoAviso: {fileID: 8300000, guid: 30a6ae5ca36cf8f02c49a0ebb80cffcb, type: 3}
   sonidoRotura: {fileID: 8300000, guid: 31a39a656eb97b7a841612738232735f, type: 3}
 --- !u!4 &1714188456
@@ -20307,7 +20309,7 @@ Transform:
   m_GameObject: {fileID: 1882385446}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: 0.7071068, w: 0}
-  m_LocalPosition: {x: 46.6, y: -0.47, z: 30}
+  m_LocalPosition: {x: 39.5, y: -0.47, z: 30}
   m_LocalScale: {x: 3.94, y: 0.842131, z: 0.842131}
   m_ConstrainProportionsScale: 1
   m_Children:
