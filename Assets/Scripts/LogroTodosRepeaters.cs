@@ -18,6 +18,7 @@ public class LogroTodosRepeaters : MonoBehaviour
     private string nombreNivel;
 
     private void Awake()
+
     {
         nombreNivel = gameObject.scene.name;
 

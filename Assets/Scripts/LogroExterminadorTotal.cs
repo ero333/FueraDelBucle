@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
@@ -8,13 +9,16 @@ public class LogroExterminadorTotal : MonoBehaviour
     public class NivelRequerido
     {
         public string nombreEscena;
+
         public int totalRepeaters;
+
         public bool requiereLogroIndividual = true;
     }
 
     [Header("Niveles que deben completarse")]
     [SerializeField]
-    private List<NivelRequerido> niveles = new List<NivelRequerido>();
+    private List<NivelRequerido> niveles =
+        new List<NivelRequerido>();
 
     [Header("Interfaz del logro final")]
     [SerializeField] private GameObject logroUI;
@@ -25,6 +29,7 @@ public class LogroExterminadorTotal : MonoBehaviour
     [SerializeField] private float duracionFundido = 0.5f;
 
     private bool logroActivado = false;
+
 
     private void Awake()
     {
@@ -45,11 +50,13 @@ public class LogroExterminadorTotal : MonoBehaviour
         }
     }
 
+
     private void OnEnable()
     {
         RepeaterAchievementTracker.OnContadorActualizado
             += ComprobarLogroFinal;
     }
+
 
     private void OnDisable()
     {
@@ -57,10 +64,12 @@ public class LogroExterminadorTotal : MonoBehaviour
             -= ComprobarLogroFinal;
     }
 
+
     private void Start()
     {
         ComprobarLogroFinal();
     }
+
 
     private void ComprobarLogroFinal()
     {
@@ -70,11 +79,7 @@ public class LogroExterminadorTotal : MonoBehaviour
         if (logroUI == null || canvasGroup == null)
             return;
 
-        string[] nombres = new string[niveles.Count];
-        int[] cantidades = new int[niveles.Count];
-
-        // Verificar que los niveles anteriores hayan otorgado
-        // sus respectivos logros individuales.
+        // Primero comprobar los logros individuales.
         foreach (NivelRequerido nivel in niveles)
         {
             if (nivel.requiereLogroIndividual &&
@@ -85,22 +90,30 @@ public class LogroExterminadorTotal : MonoBehaviour
             }
         }
 
+        // Preparar los nombres y cantidades de los diez niveles.
+        string[] nombres = new string[niveles.Count];
+        int[] cantidades = new int[niveles.Count];
+
         for (int i = 0; i < niveles.Count; i++)
         {
             nombres[i] = niveles[i].nombreEscena;
             cantidades[i] = niveles[i].totalRepeaters;
         }
 
+        // Comprobar que se eliminaron todos los Repeaters.
         if (RepeaterAchievementTracker.IntentarDesbloquearLogroFinal(
             nombres, cantidades))
         {
             logroActivado = true;
 
-            Debug.Log("¡EL JUGADOR EXTERMINÓ TODOS LOS REPEATERS!");
+            Debug.Log(
+                "¡EL JUGADOR EXTERMINÓ TODOS LOS REPEATERS!"
+            );
 
             StartCoroutine(MostrarLogro());
         }
     }
+
 
     private IEnumerator MostrarLogro()
     {
@@ -115,7 +128,10 @@ public class LogroExterminadorTotal : MonoBehaviour
         while (tiempo < fundido)
         {
             tiempo += Time.unscaledDeltaTime;
-            canvasGroup.alpha = Mathf.Clamp01(tiempo / fundido);
+
+            canvasGroup.alpha =
+                Mathf.Clamp01(tiempo / fundido);
+
             yield return null;
         }
 
@@ -132,11 +148,15 @@ public class LogroExterminadorTotal : MonoBehaviour
         while (tiempo < fundido)
         {
             tiempo += Time.unscaledDeltaTime;
-            canvasGroup.alpha = 1f - Mathf.Clamp01(tiempo / fundido);
+
+            canvasGroup.alpha =
+                1f - Mathf.Clamp01(tiempo / fundido);
+
             yield return null;
         }
 
         canvasGroup.alpha = 0f;
+
+        Debug.Log("Animación del logro final terminada.");
     }
 }
-
