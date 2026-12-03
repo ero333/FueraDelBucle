@@ -1,5 +1,9 @@
-using UnityEngine;
 using System.Collections;
+using Unity.Services.Analytics;
+using Unity.Services.Core;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
 
 public class Einteractivo : MonoBehaviour
 {
@@ -45,7 +49,18 @@ public class Einteractivo : MonoBehaviour
         if (jugadorCerca && Input.GetKeyDown(KeyCode.E))
         {
             if (recuperarVida && vidaJugador != null)
+            {
                 vidaJugador.RecuperarVidaCompleta();
+
+                int nivelActual = SceneManager.GetActiveScene().buildIndex;
+                CustomEvent MandaVida = new CustomEvent("helpLog")
+            {
+                { "level", nivelActual -3 }
+                 
+            };print("EventoHelpLog parametro level" + (nivelActual -3) ); AnalyticsService.Instance.RecordEvent(MandaVida);
+
+            }
+
 
             if (dialogoLog == null)
                 return;

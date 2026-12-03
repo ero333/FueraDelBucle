@@ -65,7 +65,7 @@ public class Eventos : MonoBehaviour
         public int phaseAvoid { set { SetParameter("phaseAvoid", value); } }
         public int dash { set { SetParameter("dash", value); } }
         public float pushRpt { set { SetParameter("pushRpt", value); } }
-        public float killRpt { set { SetParameter("killRpt", value); } }
+        public float KillRpt { set { SetParameter("KillRpt", value); } }
         public bool music { set { SetParameter("music", value); } }
         public bool sound { set { SetParameter("sound", value); } }
     }
@@ -81,7 +81,7 @@ public class Eventos : MonoBehaviour
         public int cordY { set { SetParameter("cordY", value); } }
         public string killer { set { SetParameter("killer", value); } }
         public float pushRpt { set { SetParameter("pushRpt", value); } }
-        public float killRpt { set { SetParameter("killRpt", value); } }
+        public float KillRpt { set { SetParameter("KillRpt", value); } }
         public bool music { set { SetParameter("music", value); } }
         public bool sound { set { SetParameter("sound", value); } }
     }
@@ -197,7 +197,7 @@ public class Eventos : MonoBehaviour
     public static void ContarRepeaterPisado()
     {
         repeatersPisados++;
-        Debug.Log($"[Analytics] (aviso) Repeater pisado | {repeatersPisados} de {repeatersDelNivel} | killRpt={PorcentajePisados()}");
+        Debug.Log($"[Analytics] (aviso) Repeater pisado | {repeatersPisados} de {repeatersDelNivel} | KillRpt={PorcentajePisados()}");
     }
 
     public static float PorcentajePisados()
@@ -281,12 +281,12 @@ public class Eventos : MonoBehaviour
             phaseAvoid = PhaseAvoid(),
             dash = DashesDelNivel(),
             pushRpt = PorcentajeEmpujados(),
-            killRpt = PorcentajePisados(),
+            KillRpt = PorcentajePisados(),
             music = MusicaSonando(),
             sound = EfectosSonando()
         };
 
-        Debug.Log($"[Analytics] LevelComplete | level={level} | music={Booleano(MusicaSonando())} | sound={Booleano(EfectosSonando())} | time={TiempoDelNivel()} | phaseAvoid={PhaseAvoid()} | dash={DashesDelNivel()} | pushRpt={PorcentajeEmpujados()} | killRpt={PorcentajePisados()}");
+        Debug.Log($"[Analytics] LevelComplete | level={level} | music={Booleano(MusicaSonando())} | sound={Booleano(EfectosSonando())} | time={TiempoDelNivel()} | phaseAvoid={PhaseAvoid()} | dash={DashesDelNivel()} | pushRpt={PorcentajeEmpujados()} | KillRpt={PorcentajePisados()}");
 
         Enviar(levelComplete);
     }
@@ -297,7 +297,7 @@ public class Eventos : MonoBehaviour
 
         SetKiller(killer);
 
-        Debug.Log($"[Analytics] GameOver | level={level} | music={Booleano(MusicaSonando())} | time={TiempoDelNivel()} | killer={ultimoKiller} | phaseAvoid={PhaseAvoid()} | cordX={ColumnaDeMuerte(xJugador)} | pushRpt={PorcentajeEmpujados()} | killRpt={PorcentajePisados()}");
+        Debug.Log($"[Analytics] GameOver | level={level} | music={Booleano(MusicaSonando())} | time={TiempoDelNivel()} | killer={ultimoKiller} | phaseAvoid={PhaseAvoid()} | cordX={ColumnaDeMuerte(xJugador)} | pushRpt={PorcentajeEmpujados()} | KillRpt={PorcentajePisados()}");
     }
 
     public static void LogGameOver(int level, float xJugador, float yJugador, string killer)
@@ -313,12 +313,12 @@ public class Eventos : MonoBehaviour
             cordY = FilaDeMuerte(yJugador),
             killer = killer,
             pushRpt = PorcentajeEmpujados(),
-            killRpt = PorcentajePisados(),
+            KillRpt = PorcentajePisados(),
             music = MusicaSonando(),
             sound = EfectosSonando()
         };
 
-        Debug.Log($"[Analytics] GameOver | level={level} | music={Booleano(MusicaSonando())} | sound={Booleano(EfectosSonando())} | time={TiempoDelNivel()} | phaseAvoid={PhaseAvoid()} | cordX={ColumnaDeMuerte(xJugador)} | cordY={FilaDeMuerte(yJugador)} | killer={killer} | pushRpt={PorcentajeEmpujados()} | killRpt={PorcentajePisados()}");
+        Debug.Log($"[Analytics] GameOver | level={level} | music={Booleano(MusicaSonando())} | sound={Booleano(EfectosSonando())} | time={TiempoDelNivel()} | phaseAvoid={PhaseAvoid()} | cordX={ColumnaDeMuerte(xJugador)} | cordY={FilaDeMuerte(yJugador)} | killer={killer} | pushRpt={PorcentajeEmpujados()} | KillRpt={PorcentajePisados()}");
 
         Enviar(gameOver);
     }

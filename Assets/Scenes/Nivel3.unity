@@ -9203,6 +9203,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 41359676908694052, guid: f1ad85c23354d3c4b9695f6634d1b289, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 42e336a25de221345be29ac8e7e231c1, type: 2}
     - target: {fileID: 6701512530027153170, guid: f1ad85c23354d3c4b9695f6634d1b289, type: 3}
       propertyPath: m_Sprite
       value: 
