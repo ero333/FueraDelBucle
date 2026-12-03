@@ -1,6 +1,8 @@
-
+using Unity.Services.Analytics;
+using Unity.Services.Core;
 using UnityEngine;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class LogroPorColision : MonoBehaviour
 {
@@ -35,8 +37,7 @@ public class LogroPorColision : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         // Comprobar que sea el jugador
-        PlayerPhysics jugador =
-            collision.GetComponentInParent<PlayerPhysics>();
+        PlayerPhysics jugador = collision.GetComponentInParent<PlayerPhysics>();
 
         if (jugador == null || !jugador.CompareTag("Player"))
             return;
@@ -48,8 +49,19 @@ public class LogroPorColision : MonoBehaviour
         logroActivado = true;
 
         StartCoroutine(MostrarLogro());
-    }
 
+        // Enviar evento a Analytics
+        int nivelActual = SceneManager.GetActiveScene().buildIndex;
+
+        CustomEvent MandaLogro = new CustomEvent("nuevoLogro")
+    {
+        { "level", nivelActual - 3 }
+    };
+
+        print("EventoNuevoLogro parametro level: " + (nivelActual - 3));
+
+        AnalyticsService.Instance.RecordEvent(MandaLogro);
+    }
     private IEnumerator MostrarLogro()
     {
         if (logroUI == null || canvasGroup == null)

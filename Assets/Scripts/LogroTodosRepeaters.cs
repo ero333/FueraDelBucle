@@ -1,5 +1,8 @@
+using Unity.Services.Analytics;
+using Unity.Services.Core;
 using UnityEngine;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class LogroTodosRepeaters : MonoBehaviour
 {
@@ -70,6 +73,18 @@ public class LogroTodosRepeaters : MonoBehaviour
             Debug.Log("Logro individual activado en " + nombreNivel);
 
             StartCoroutine(MostrarLogro());
+
+            // Enviar evento a Analytics
+            int nivelActual = SceneManager.GetActiveScene().buildIndex;
+
+            CustomEvent MandaLogro = new CustomEvent("logroRepeater")
+        {
+            { "level", nivelActual - 3 }
+        };
+
+            print("EventoLogroRepeater parametro level: " + (nivelActual - 3));
+
+            AnalyticsService.Instance.RecordEvent(MandaLogro);
         }
     }
 

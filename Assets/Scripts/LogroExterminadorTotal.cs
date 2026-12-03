@@ -1,7 +1,9 @@
-
+using Unity.Services.Analytics;
+using Unity.Services.Core;
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 public class LogroExterminadorTotal : MonoBehaviour
 {
@@ -79,7 +81,7 @@ public class LogroExterminadorTotal : MonoBehaviour
         if (logroUI == null || canvasGroup == null)
             return;
 
-        // Primero comprobar los logros individuales.
+        // Comprobar los logros individuales requeridos.
         foreach (NivelRequerido nivel in niveles)
         {
             if (nivel.requiereLogroIndividual &&
@@ -90,7 +92,7 @@ public class LogroExterminadorTotal : MonoBehaviour
             }
         }
 
-        // Preparar los nombres y cantidades de los diez niveles.
+        // Preparar los nombres y cantidades de los niveles.
         string[] nombres = new string[niveles.Count];
         int[] cantidades = new int[niveles.Count];
 
@@ -100,17 +102,30 @@ public class LogroExterminadorTotal : MonoBehaviour
             cantidades[i] = niveles[i].totalRepeaters;
         }
 
-        // Comprobar que se eliminaron todos los Repeaters.
+        // Comprobar que se eliminaron todos los Repeaters
+        // de todos los niveles.
         if (RepeaterAchievementTracker.IntentarDesbloquearLogroFinal(
             nombres, cantidades))
         {
             logroActivado = true;
 
             Debug.Log(
-                "¡EL JUGADOR EXTERMINÓ TODOS LOS REPEATERS!"
+                "¡EL JUGADOR EXTERMINÓ TODOS LOS REPEATERS DE TODOS LOS NIVELES!"
             );
 
             StartCoroutine(MostrarLogro());
+
+            // Enviar evento a Analytics
+            int nivelActual = SceneManager.GetActiveScene().buildIndex;
+
+            CustomEvent MandaLogro = new CustomEvent("logroExterminio")
+        {
+            { "level", nivelActual - 3 }
+        };
+
+            print("EventoLogroExterminio parametro level: " + (nivelActual - 3));
+
+            AnalyticsService.Instance.RecordEvent(MandaLogro);
         }
     }
 
