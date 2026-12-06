@@ -39,6 +39,57 @@ public class PauseManager : MonoBehaviour
         {
             PlayerPrefs.SetString("UltimoNivelJugado", escenaActual);
         }
+
+        CrearCasillaReinicioDirecto();
+    }
+
+    // Casilla de reinicio directo (ver OpcionesReinicio), debajo del botón más bajo del menú de pausa.
+    // Está acá para poder volver a la pantalla de derrota cuando el reinicio directo está prendido.
+    private void CrearCasillaReinicioDirecto()
+    {
+        if (pauseMenuUI == null) return;
+
+        float xBotones = 0f;
+        float yMasBajo = 0f;
+        bool hayBoton = false;
+
+        foreach (Transform hijo in pauseMenuUI.transform)
+        {
+            if (hijo.GetComponent<UnityEngine.UI.Button>() == null) continue;
+            RectTransform rt = hijo as RectTransform;
+            if (rt == null || rt.sizeDelta.x < 120f) continue; // solo los botones grandes de la columna
+
+            float abajo = rt.anchoredPosition.y - rt.sizeDelta.y * 0.5f;
+            if (!hayBoton || abajo < yMasBajo)
+            {
+                yMasBajo = abajo;
+                xBotones = rt.anchoredPosition.x;
+                hayBoton = true;
+            }
+        }
+
+        Vector2 posicion = new Vector2(xBotones, hayBoton ? yMasBajo - 22f : -170f);
+
+        UnityEngine.UI.Toggle casilla = OpcionesReinicio.CrearCasilla(pauseMenuUI.transform, "CasillaReinicioDirecto",
+            OpcionesReinicio.TextoReinicioDirecto, posicion, OpcionesReinicio.ReinicioDirecto,
+            OpcionesReinicio.FuenteDe(pauseMenuUI.transform), 13f, 0f);
+        casilla.onValueChanged.AddListener(valor => OpcionesReinicio.ReinicioDirecto = valor);
+        casillaReinicioDirecto = casilla;
+        xCasilla = posicion.x;
+    }
+
+    private UnityEngine.UI.Toggle casillaReinicioDirecto;
+    private float xCasilla;
+
+    // Con el menú ya prendido: mide el texto y centra la casilla bajo la columna de botones.
+    private void AcomodarCasilla()
+    {
+        if (casillaReinicioDirecto == null) return;
+
+        OpcionesReinicio.AjustarAlTexto(casillaReinicioDirecto);
+        RectTransform rt = (RectTransform)casillaReinicioDirecto.transform;
+        rt.anchoredPosition = new Vector2(xCasilla, rt.anchoredPosition.y);
+        casillaReinicioDirecto.SetIsOnWithoutNotify(OpcionesReinicio.ReinicioDirecto);
     }
 
     void Update()
@@ -110,6 +161,7 @@ public class PauseManager : MonoBehaviour
 
         pauseMenuUI.SetActive(true);
         pauseMenuUI.transform.SetAsLastSibling();
+        AcomodarCasilla();
         Time.timeScale = 0f;
         GameIsPaused = true;
     }

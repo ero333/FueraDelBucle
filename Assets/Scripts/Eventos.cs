@@ -21,9 +21,11 @@ public class Eventos : MonoBehaviour
             Singleton = this;
             DontDestroyOnLoad(gameObject);
         }
-        else
+        else if (Singleton != this)
         {
+            // Copia que trae MenuPrincipal al volver al menú: se destruye y no toca la suscripción del original.
             Destroy(gameObject);
+            return;
         }
     }
 
@@ -86,6 +88,21 @@ public class Eventos : MonoBehaviour
         public bool sound { set { SetParameter("sound", value); } }
     }
 
+    // Evento "PhaseTutorial": se manda al terminar cada tramo de la práctica de Phase del Nivel 6.
+    // section = tramo (1 pared, 2 disparos, 3 recarga); time = segundos en el tramo;
+    // selfDodge = disparos esquivados con Phase sin ayuda; help = veces que apareció el cartel grande de la P;
+    // recharge = veces que un disparo llegó con Phase recargándose.
+    public class PhaseTutorialEvent : AnalyticsEvent
+    {
+        public PhaseTutorialEvent() : base("PhaseTutorial") { }
+
+        public int section { set { SetParameter("section", value); } }
+        public int time { set { SetParameter("time", value); } }
+        public int selfDodge { set { SetParameter("selfDodge", value); } }
+        public int help { set { SetParameter("help", value); } }
+        public int recharge { set { SetParameter("recharge", value); } }
+    }
+
     public class RateEvent : AnalyticsEvent
     {
         public RateEvent() : base("Rate") { }
@@ -119,6 +136,10 @@ public class Eventos : MonoBehaviour
     private static int evitadosConPhase;
 
     private static string ultimoKiller = "enemigo";
+
+    // Práctica de Phase del Nivel 6: escena (handle) y momento en que terminó, para no contar su tiempo.
+    private static int escenaDelTutorial = -1;
+    private static float finDelTutorial;
 
     #endregion
 
@@ -158,7 +179,12 @@ public class Eventos : MonoBehaviour
 
     public static int TiempoDelNivel()
     {
-        return Mathf.RoundToInt(Time.timeSinceLevelLoad);
+        float tiempo = Time.timeSinceLevelLoad;
+
+        // Si en esta escena se hizo la práctica de Phase, el tiempo del nivel se cuenta desde que terminó.
+        if (escenaDelTutorial == SceneManager.GetActiveScene().handle) tiempo -= finDelTutorial;
+
+        return Mathf.RoundToInt(Mathf.Max(0f, tiempo));
     }
 
     public static int ColumnaDeMuerte(float x)
@@ -209,15 +235,33 @@ public class Eventos : MonoBehaviour
 
     public static void ContarDash() => dashesDelNivel++;
 
-    public static void ContarPhaseEvito()
+    // Avisa que algo atravesó al jugador en Phase (lo escucha FeedbackEsquivePhase para el sonido y el wiggle).
+    // fuente: el Proyectil que pasó, o null si fue un enemigo.
+    public static event System.Action<UnityEngine.Object> PhaseEvito;
+
+    public static void ContarPhaseEvito(UnityEngine.Object fuente = null)
     {
         evitadosConPhase++;
         Debug.Log($"[Analytics] (aviso) Phase evito dano | phaseAvoid={evitadosConPhase}");
+        PhaseEvito?.Invoke(fuente);
     }
 
     public static int DashesDelNivel() => dashesDelNivel;
 
     public static int PhaseAvoid() => evitadosConPhase;
+
+    // La llama TutorialPhaseNivel6 al terminar la práctica: lo que pasó en la práctica no entra en
+    // LevelComplete ni GameOver del Nivel 6 (phaseAvoid, dash y time arrancan de cero desde acá).
+    // Los contadores de Repeaters no se tocan: los de la práctica nunca se anotan.
+    public static void EmpezarNivelDespuesDelTutorial()
+    {
+        evitadosConPhase = 0;
+        dashesDelNivel = 0;
+        escenaDelTutorial = SceneManager.GetActiveScene().handle;
+        finDelTutorial = Time.timeSinceLevelLoad;
+
+        Debug.Log("[Analytics] (aviso) Termino la practica de Phase: phaseAvoid, dash y time del nivel arrancan de cero");
+    }
 
     private static void ReiniciarContadores()
     {
@@ -323,6 +367,22 @@ public class Eventos : MonoBehaviour
         Enviar(gameOver);
     }
 
+    public static void LogPhaseTutorial(int section, int time, int selfDodge, int help, int recharge)
+    {
+        PhaseTutorialEvent evento = new PhaseTutorialEvent
+        {
+            section = section,
+            time = time,
+            selfDodge = selfDodge,
+            help = help,
+            recharge = recharge
+        };
+
+        Debug.Log($"[Analytics] PhaseTutorial | section={section} | time={time} | selfDodge={selfDodge} | help={help} | recharge={recharge}");
+
+        Enviar(evento);
+    }
+
     // Evento "Rate" de la hoja de diseño: se llama al apretar el botón de enviar de la ventana de calificar.
     // lore = historia, art = arte, fun = jugabilidad (la hoja los define de 1 a 5; 0 = sin calificar).
     // Se registra siempre que se aprieta enviar, aunque haya categorías en 0 (decisión del equipo).
@@ -346,13 +406,21 @@ public class Eventos : MonoBehaviour
 
     #region Suscripción a Escenas
 
+    // Solo el Eventos original (el Singleton) se suscribe y se desuscribe. AlCargarEscena es static:
+    // si la copia que se destruye al volver a MenuPrincipal hiciera "-=", borraría la suscripción
+    // del original y LevelStart dejaría de mandarse por el resto de la sesión.
     private void OnEnable()
     {
+        if (Singleton != this) return;
+
+        SceneManager.sceneLoaded -= AlCargarEscena;
         SceneManager.sceneLoaded += AlCargarEscena;
     }
 
     private void OnDisable()
     {
+        if (Singleton != this) return;
+
         SceneManager.sceneLoaded -= AlCargarEscena;
     }
 

@@ -113,10 +113,14 @@ public class VidaJugador : MonoBehaviour
     // tienen un sonido en bucle y tienen que callarse.
     public static event System.Action JugadorMurio;
 
+    // Lo que mató al jugador (lo lee PanelDerrota para decidir si muestra el consejo de Phase).
+    public string QuienMeMato { get; private set; }
+
     public void Morir(string quienMeMato)
     {
         if (muerto) return;
 
+        QuienMeMato = quienMeMato;
         cantidadDeVida = 0;
         muerto = true;
 

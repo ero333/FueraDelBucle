@@ -11,6 +11,14 @@ public class Proyectil : MonoBehaviour
     [Tooltip("Capas contra las que el disparo se rompe (plataformas, suelo). Vacío = atraviesa todo hasta que se acaba el tiempo de vida.")]
     public LayerMask capasQueFrenan;
 
+    // Disparos vivos en la escena. FeedbackEsquivePhase los recorre para hacer el wiggle
+    // cuando uno pasa por el dibujo del jugador en Phase, aunque no dispare OnTriggerEnter2D.
+    public static readonly System.Collections.Generic.List<Proyectil> Activos = new System.Collections.Generic.List<Proyectil>();
+
+    private void OnEnable() => Activos.Add(this);
+
+    private void OnDisable() => Activos.Remove(this);
+
      void Start()
     {
         Destroy(gameObject, tiempoDeVida);
@@ -28,7 +36,7 @@ public class Proyectil : MonoBehaviour
             // En modo Phase el proyectil atraviesa al jugador: no hace daño ni se destruye.
             if (other.TryGetComponent(out PlayerPhysics fisicaJugador) && fisicaJugador.EstaEnPhase)
             {
-                Eventos.ContarPhaseEvito();
+                Eventos.ContarPhaseEvito(this);
                 return;
             }
 

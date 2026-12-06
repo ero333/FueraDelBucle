@@ -18,6 +18,11 @@ public class PlayerPhysics : MonoBehaviour
 
     [Header("Salto")]
     [SerializeField] private float fuerzaSalto = 8f;
+    [Tooltip("Desde qué parte del clip de salto arranca la animación al saltar (0 a 1). El principio del clip es el agachado de anticipación.")]
+    [SerializeField, Range(0f, 1f)] private float inicioAnimacionSalto = 0.55f;
+    [Tooltip("Segundos después de saltar en los que la animación de salto no vuelve a Idle/Correr aunque el detector todavía toque el piso.")]
+    [SerializeField] private float duracionBloqueoAnimacionSalto = 0.12f;
+    private float finBloqueoAnimacionSalto;
     [Tooltip("Gravedad durante la subida. Mayor a 1 = llega al punto más alto más rápido, sin cambiar la altura del salto.")]
     [SerializeField] private float multiplicadorSubida = 2f;
 
@@ -289,6 +294,14 @@ public class PlayerPhysics : MonoBehaviour
         anim.SetBool("enSuelo", !estaEnElSuelo);
         anim.SetFloat("velocidadY", estaEnElSuelo ? 0f : rb.linearVelocity.y);
 
+        // Justo después de saltar el detector todavía toca el piso unos cuadros: se mantiene la animación
+        // de salto para que no vuelva a Idle/Correr apenas empezó.
+        if (Time.time < finBloqueoAnimacionSalto)
+        {
+            anim.SetBool("enSuelo", true);
+            anim.SetFloat("velocidadY", Mathf.Max(rb.linearVelocity.y, 1f));
+        }
+
         // Gravedad según la fase del salto
         if (rb.linearVelocity.y > 0.01f && !estaEnElSuelo)
         {
@@ -415,6 +428,13 @@ public class PlayerPhysics : MonoBehaviour
             float velSalto = fuerzaSalto * Mathf.Sqrt(multiplicadorSubida);
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, velSalto);
             quiereSaltar = false;
+
+            // Cada salto arranca su animación al instante, aunque el Animator siga mezclando el aterrizaje
+            // del salto anterior (si no, al saltar seguido las animaciones se encimaban).
+            anim.Play("SALTAR", 0, inicioAnimacionSalto);
+            anim.SetBool("enSuelo", true); // en el Animator "enSuelo" quiere decir "está en el aire"
+            anim.SetFloat("velocidadY", velSalto);
+            finBloqueoAnimacionSalto = Time.time + duracionBloqueoAnimacionSalto;
         }
     }
 
@@ -449,6 +469,16 @@ public class PlayerPhysics : MonoBehaviour
         // Feedback visual: semi-transparente + glow violeta (el pulso se
         // actualiza cuadro a cuadro en Update mientras estaEnPhase).
         AplicarColorPhase(1f);
+    }
+
+    // La usa la pausa de ayuda de la práctica de Phase (Nivel 6). Con el juego detenido (Time.timeScale = 0)
+    // Update no lee la tecla, así que la práctica activa Phase acá, con las mismas condiciones que la tecla P.
+    public bool IntentarActivarPhase()
+    {
+        if (estaEnPhase || tiempoRestanteCooldownPhase > 0f || !phaseDisponibleEnEsteNivel) return false;
+
+        ActivarPhase();
+        return true;
     }
 
     private void DesactivarPhase()
